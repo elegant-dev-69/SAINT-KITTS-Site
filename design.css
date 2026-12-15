@@ -221,10 +221,11 @@ details:not([open]) summary span+span,details[open] summary span:first-child{dis
 .top-tools{justify-self:end;gap:16px;text-transform:none;letter-spacing:normal;font-size:13px;font-weight:500;white-space:nowrap}
 .top-tools a{color:white;text-decoration:none;gap:7px;min-height:32px}
 .top-tools a:hover,.top-tools a:focus-visible{color:var(--gold-light);text-decoration:underline}
+.top-social a:hover,.top-social a:focus-visible{color:var(--gold-light)}
 .top-social{border-left:1px solid #ffffff55;padding-left:14px;gap:14px}
 .top-tools svg{display:block;width:17px;height:17px}
 .top-social svg{width:19px;height:19px}
-.nav .brand img{height:66px;max-width:76px}
+.nav .brand img{height:88px;max-width:98px}
 .nav .brand{font-size:26px;font-weight:800;line-height:1.18}
 .nav .brand-text small{font-size:10px;letter-spacing:.17em;color:#47596b;font-weight:800;margin-top:7px}
 .nav .links>a,.nav .links .landing{font-weight:700}
@@ -237,7 +238,7 @@ details:not([open]) summary span+span,details[open] summary span:first-child{dis
 }
 @media(max-width:1100px){
  .nav .brand{font-size:23px}
- .nav .brand img{height:57px}
+ .nav .brand img{height:74px}
 }
 @media(max-width:900px){
  .top{flex-wrap:wrap;gap:4px 12px;padding:7px 4%}
@@ -253,7 +254,7 @@ details:not([open]) summary span+span,details[open] summary span:first-child{dis
  .top-tools>a{font-size:clamp(10px,2.7vw,12px);gap:4px}
  .top-tools>a svg{width:13px}
  .nav .brand{font-size:clamp(16px,4.8vw,22px)}
- .nav .brand img{height:clamp(43px,12vw,55px)}
+ .nav .brand img{height:clamp(50px,15vw,70px)}
  .nav .brand-text small{font-size:clamp(7px,1.95vw,9px);letter-spacing:.09em;margin-top:5px}
 }
 @media(max-width:455px){
