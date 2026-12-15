@@ -188,3 +188,28 @@ details:not([open]) summary span+span,details[open] summary span:first-child{dis
  .links .drop{background:var(--pale);box-shadow:none;border:0}
  .links .drop a:hover,.links .drop a[aria-current]{background:white}
 }
+
+/* Consular symbols and editorial photography */
+.site-symbol{display:inline-block;width:21px;height:21px;flex:none;vertical-align:middle;color:#926c24;margin-right:10px}
+.links .drop a{display:flex;align-items:center}
+.links .drop .site-symbol{width:18px;height:18px}
+.kicker .site-symbol,.contact-info .site-symbol{vertical-align:-6px}
+.contact-wrap .site-symbol{color:var(--gold-light)}
+.service-grid article{position:relative;padding:34px 24px 24px;border:1px solid var(--border);border-top:2px solid var(--gold);border-radius:12px;background:white;box-shadow:0 6px 24px #06152509}
+.service-grid{row-gap:48px;margin-top:58px}
+.service-grid article>.site-symbol,.service-card>.site-symbol{width:54px;height:54px;padding:12px;background:var(--navy);color:var(--gold-light);border-radius:50%;box-shadow:0 0 0 5px white}
+.service-grid article>.site-symbol{position:absolute;top:-28px;left:24px}
+.service-grid article h3{margin-top:8px}
+.service-card>.site-symbol{position:relative;margin:-28px 0 -8px 22px}
+.service-card:hover>.site-symbol,.service-grid article:hover>.site-symbol{background:var(--gold-light);color:var(--navy)}
+.guide aside{padding:0 28px 24px;border:0;border-radius:14px;overflow:hidden}
+.guide aside .page-photo{width:calc(100% + 56px);margin:0 -28px 24px;aspect-ratio:16/9;border-radius:0;border-bottom:3px solid var(--gold)}
+.page-photo{display:block;width:100%;object-fit:cover;border-radius:12px;aspect-ratio:3.6;margin:24px 0}
+.contact-info .page-photo{aspect-ratio:2.4;margin-top:0}
+.contact-info{min-width:0;overflow-wrap:anywhere}
+#highlights .page-photo{aspect-ratio:4.3}
+@media(max-width:780px){
+ .service-grid{row-gap:42px}
+ #highlights .page-photo,#country .page-photo{aspect-ratio:2}
+ .guide aside .page-photo{max-height:280px}
+}
