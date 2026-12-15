@@ -121,3 +121,44 @@ function illustratePages(){
  landscape(places[1],'nevis-peak','Nevis Peak')
 }
 illustratePages()
+
+function buildContactBar(){
+ const bar=document.querySelector('.top')
+ if(!bar)return
+ const profiles={Facebook:'',YouTube:'',LinkedIn:'',Instagram:''}
+ const marks={
+ Facebook:'M14 22V13H17L17.5 9.5H14V7.3Q14 5.5 16 5.5H18V2.3Q16 2 14.5 2Q10 2 10 7V9.5H7V13H10V22Z',
+ YouTube:'M12 4C2 4 1 4 1 12S2 20 12 20 23 20 23 12 22 4 12 4ZM10 8.5V15.5L16 12Z',
+ LinkedIn:'M2 8H6V22H2ZM6.3 4A2.3 2.3 0 1 1 1.7 4A2.3 2.3 0 1 1 6.3 4M9 8H13V10Q14 7.6 17 7.6Q22 7.6 22 14V22H18V14Q18 11.4 15.7 11.4Q13 11.4 13 15V22H9Z',
+ Instagram:'M8 2H16Q22 2 22 8V16Q22 22 16 22H8Q2 22 2 16V8Q2 2 8 2ZM8 4Q4 4 4 8V16Q4 20 8 20H16Q20 20 20 16V8Q20 4 16 4ZM17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12M18.6 6.6A1.2 1.2 0 1 1 16.2 6.6A1.2 1.2 0 1 1 18.6 6.6'
+ }
+ const place=document.createElement('span')
+ place.className='top-place'
+ place.textContent=bar.textContent.trim()
+ bar.replaceChildren(place)
+ const tools=document.createElement('div')
+ tools.className='top-tools'
+ bar.append(tools)
+ function contact(href,text,path){
+  const link=document.createElement('a')
+  link.href=href
+  link.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+  link.append(text)
+  tools.append(link)
+ }
+ const email='honconsul@stkittsnevisconsulatebd.com'
+ contact('mailto:'+email,email,'M2 5H22V19H2ZM2 5L12 13 22 5')
+ contact('tel:+880258814750','+880 2 5881 4750','M4 3H8L10 8 7.5 10.5Q9 14 13.5 16.5L16 14 21 16V20Q21 22 18 21Q5 18 3 6Q2.5 3 4 3Z')
+ const social=document.createElement('div')
+ social.className='top-social'
+ tools.append(social)
+ for(const [name,url] of Object.entries(profiles)){
+  const item=document.createElement(url?'a':'span')
+  if(url){item.href=url;item.rel='noopener';item.target='_blank'}
+  else item.setAttribute('role','img')
+  item.setAttribute('aria-label',name)
+  item.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="'+marks[name]+'"/></svg>'
+  social.append(item)
+ }
+}
+buildContactBar()
