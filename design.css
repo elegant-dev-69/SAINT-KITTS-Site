@@ -371,8 +371,8 @@ input,textarea{width:100%;min-width:0;font-size:16px}
  .copy h1,.copy h2{font-size:36px}
 }
 
-.nav .links .landing[aria-controls="menu-services"]:hover,
-.nav .links .contactBtn:hover {
+.nav .links .landing:hover,
+.nav .links > a:hover {
  background-color:#bc0e21;
  color:#fff;
 }
