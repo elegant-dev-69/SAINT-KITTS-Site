@@ -370,3 +370,20 @@ input,textarea{width:100%;min-width:0;font-size:16px}
  .copy{padding-block:26px 62px}
  .copy h1,.copy h2{font-size:36px}
 }
+/* Prose alignment shared by the homepage and interior pages */
+main :is(p,li,.form-card .sub){
+ text-align:justify;
+ text-align-last:left;
+ text-wrap:wrap;
+ hyphens:auto;
+ overflow-wrap:anywhere;
+}
+main .section :is(p,.intro){font-size:1rem;line-height:1.68;max-width:46rem}
+main .section .split p,.stage .copy p{max-width:29rem}
+main .section>ul{padding-inline-start:1.3rem}
+main .section li+li{margin-top:.65em}
+main .contact-info p:has(>strong),main .service-grid article p,main .service-card p{
+ text-align:left;
+ text-wrap:pretty;
+ hyphens:manual;
+}
