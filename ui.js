@@ -8,6 +8,11 @@ groups.forEach(group=>{
  const btn=group.querySelector('.landing')
  group.onpointerenter=e=>{if(e.pointerType==='mouse' && innerWidth>1100)open(group)}
  group.onpointerleave=()=>{if(innerWidth>1100&&!group.querySelector('.drop').contains(document.activeElement))show(btn,false)}
+ btn.onclick=e=>{
+   if(innerWidth>1100||e.ctrlKey||e.metaKey||e.shiftKey)return
+   e.preventDefault()
+   open(btn.getAttribute('aria-expanded')==='true'?null:group)
+ }
  btn.onkeydown=e=>{
    if(e.key==='ArrowDown'||e.key===' '){
      e.preventDefault()
@@ -41,10 +46,41 @@ if(frames.length>1){
  const stage=document.querySelector('.stage')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  let current=0
+ let paused=motion.matches
+ const controls=document.createElement('div')
+ controls.className='slide-tools'
+ controls.setAttribute('role','group')
+ controls.setAttribute('aria-label','Slideshow controls')
+ const play=document.createElement('button')
+ function setPaused(value){
+  paused=value
+  play.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
+  play.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(paused?'M3 1L15 8 3 15Z':'M3 2H6V14H3ZM10 2H13V14H10Z')+'"/></svg>'
+ }
+ const dots=frames.map((frame,index)=>{
+  const button=document.createElement('button')
+  button.setAttribute('aria-label','Show '+frame.querySelector('h1,h2').textContent)
+  button.innerHTML='<i></i>'
+  button.onclick=()=>{setPaused(true);selectSlide(index)}
+  controls.append(button)
+  return button
+ })
+ function selectSlide(index){
+  current=index
+  frames.forEach((frame,i)=>{
+   frame.inert=i!==index
+   dots[i].setAttribute('aria-current',String(i===index))
+  })
+ }
+ play.onclick=()=>setPaused(!paused)
+ controls.append(play)
+ stage.append(controls)
+ setPaused(paused)
+ selectSlide(0)
+ motion.addEventListener('change',()=>setPaused(motion.matches))
  setInterval(()=>{
-   if(document.hidden || motion.matches || stage.contains(document.activeElement))return
-   current=(current+1)%frames.length
-   frames.forEach((frame,index)=>frame.inert=index!==current)
+  if(paused||document.hidden||stage.querySelector('.frame:focus-within'))return
+  selectSlide((current+1)%frames.length)
  },7000)
 }
 const form=document.querySelector('#contactForm')
