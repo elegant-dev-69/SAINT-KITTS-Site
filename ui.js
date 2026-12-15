@@ -51,5 +51,5 @@ const form=document.querySelector('#contactForm')
 if(form)form.onsubmit=e=>{
  e.preventDefault()
  const data=new FormData(form)
- location.href='mailto:honconsul@stkittsnevisconsulatebd.com?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email'))
+ location.href='mailto:marketingrealestate@elegant-fashion.org?subject='+encodeURIComponent(data.get('subject'))+'&body='+encodeURIComponent(data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email'))
 }
