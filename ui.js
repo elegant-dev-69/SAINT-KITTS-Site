@@ -125,7 +125,12 @@ illustratePages()
 function buildContactBar(){
  const bar=document.querySelector('.top')
  if(!bar)return
- const profiles={Facebook:'',YouTube:'',LinkedIn:'',Instagram:''}
+ const profiles={
+  Facebook:'https://www.facebook.com/profile.php?id=61596628113023',
+  YouTube:'https://www.youtube.com/@elegantpropertiess',
+  LinkedIn:'https://www.linkedin.com/company/144142616',
+  Instagram:''
+ }
  const marks={
  Facebook:'M14 22V13H17L17.5 9.5H14V7.3Q14 5.5 16 5.5H18V2.3Q16 2 14.5 2Q10 2 10 7V9.5H7V13H10V22Z',
  YouTube:'M12 4C2 4 1 4 1 12S2 20 12 20 23 20 23 12 22 4 12 4ZM10 8.5V15.5L16 12Z',
@@ -156,7 +161,7 @@ function buildContactBar(){
   const item=document.createElement(url?'a':'span')
   if(url){item.href=url;item.rel='noopener';item.target='_blank'}
   else item.setAttribute('role','img')
-  item.setAttribute('aria-label',name)
+  item.setAttribute('aria-label',url ? name+' (opens in a new tab)' : name)
   item.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="'+marks[name]+'"/></svg>'
   social.append(item)
  }
