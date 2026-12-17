@@ -33,7 +33,7 @@
 .stage .copy h1{font-size:clamp(34px,min(4.4vw,6.5svh),66px);max-width:24ch}
 .stage .frame:first-child .hero-actions{margin-top:16px}
 .stage .btn-outline{background:#04172999}
-.stage .btn-outline:hover{background:#152e46}
+.stage .btn-outline:is(:hover,:focus-visible){background:#152e46;color:#fff}
 @media(max-width:780px){
  .stage .frame{min-height:clamp(460px,65svh,600px)}
  .stage .copy :is(h1,h2){font-size:clamp(31px,8.5vw,44px)}
