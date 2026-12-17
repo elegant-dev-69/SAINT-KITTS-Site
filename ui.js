@@ -187,7 +187,7 @@ function buildContactBar(){
   link.append(text)
   tools.append(link)
  }
- const email='honconsul@stkittsnevisconsulatebd.com'
+ const email='info@stkittsnevisconsulatebd.com'
  contact('mailto:'+email,email,'M2 5H22V19H2ZM2 5L12 13 22 5')
  contact('tel:+880258814750','+880 2 5881 4750','M4 3H8L10 8 7.5 10.5Q9 14 13.5 16.5L16 14 21 16V20Q21 22 18 21Q5 18 3 6Q2.5 3 4 3Z')
  const social=document.createElement('div')
