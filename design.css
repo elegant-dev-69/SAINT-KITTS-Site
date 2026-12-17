@@ -404,3 +404,7 @@ footer.landing-footer{display:block;background:#091b2b;color:white;padding-block
 .nav .brand-text{font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.035em;color:#0a1f35}
 .nav .brand-text small{letter-spacing:.12em}
 @media(max-width:780px){.nav .brand-text small{letter-spacing:.05em}}
+
+/* Consistent red navigation controls in all states */
+.nav #toggle,.nav #toggle:hover,.nav #toggle[aria-expanded=true],.nav .links .landing[aria-expanded=true],.nav .links .group:has(.landing[aria-expanded=true]) button,.nav .links .group:has(.landing:hover) button{background:#bc0e21;color:#fff}
+.nav #toggle:focus-visible,.nav .links .landing:focus-visible{outline:2px solid #bc0e21;outline-offset:3px}
