@@ -19,6 +19,37 @@
   text-wrap: wrap;
   hyphens: auto;
 }
+
+.stage .frame{align-items:center;justify-content:center}
+.stage .frame:after{background:linear-gradient(180deg,#05152433,#03142788 49%,#031427b5)}
+.stage .copy{text-align:center;padding:48px 5% 68px}
+.stage .copy :is(h1,h2){max-width:22ch;margin:0 auto;text-align:center;font-size:clamp(36px,min(5vw,8svh),78px);line-height:1.06;text-shadow:0 2px 16px #03142780}
+.stage .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:24px}
+.stage .hero-actions .btn{margin:0}
+.stage .frame:first-child{align-items:flex-end;background:#041322}
+.stage .frame:first-child img{object-position:50% 70%}
+.stage .frame:first-child:after{background:linear-gradient(180deg,transparent 27%,#03101d26 42%,#02101dcc 77%,#02101de0)}
+.stage .frame:first-child .copy{padding:0 4% 66px}
+.stage .copy h1{font-size:clamp(34px,min(4.4vw,6.5svh),66px);max-width:24ch}
+.stage .frame:first-child .hero-actions{margin-top:16px}
+.stage .btn-outline{background:#04172999}
+.stage .btn-outline:hover{background:#152e46}
+.stage .frame small{font-size:12px}
+@media(max-width:780px){
+ .stage .frame{min-height:clamp(460px,65svh,600px)}
+ .stage .copy :is(h1,h2){font-size:clamp(31px,8.5vw,44px)}
+ .stage .frame:first-child img{height:79%;object-position:54% 50%}
+ .stage .frame:first-child:after{background:linear-gradient(transparent 24%,#04132255 40%,#041322 78%)}
+ .stage .hero-actions{gap:9px}
+ .stage .hero-actions .btn{padding:13px 11px;font-size:11px}
+ .stage .slide-tools{left:50%;transform:translateX(-50%)}
+}
+@media(max-height:500px) and (min-width:600px){
+ .stage .frame{min-height:350px}
+ .stage .copy h1{font-size:30px;max-width:32ch}
+ .stage .frame:first-child .copy{padding-bottom:56px}
+ .stage .hero-actions .btn{padding:12px 16px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -30,7 +61,39 @@
   </a>
   <button id="toggle" aria-expanded="false" aria-controls="links">Menu</button><nav aria-label="Main navigation" class="links" id="links"><a class="" aria-current="page" href="index.html">Home</a><div class="group"><a class="landing" href="consulate.html#menu-consulate" aria-controls="menu-consulate" aria-expanded="false">The Consulate</a><div class="drop" id="menu-consulate"><a class="" href="consulate.html">The Consulate</a><a class="" href="consul.html">Honorary Consul</a></div></div><div class="group"><a class="landing" href="services.html#menu-services" aria-controls="menu-services" aria-expanded="false">Consular Services</a><div class="drop" id="menu-services"><a class="" href="services.html">Consular Services</a><a class="" href="visas.html">Visa &amp; Immigration</a><a class="" href="passports.html">Passports</a><a class="" href="citizenship.html">Acquiring Citizenship</a><a class="" href="notarial.html">Notarial Services</a><a class="" href="investment.html">Citizenship by Investment</a><a class="" href="trade.html">Trade &amp; Culture</a></div></div><div class="group"><a class="landing" href="country.html#menu-country" aria-controls="menu-country" aria-expanded="false">General Information</a><div class="drop" id="menu-country"><a class="" href="country.html">The Federation</a><a class="" href="highlights.html">Island Highlights</a><a class="" href="gallery.html">Gallery</a></div></div><a class="contactBtn" href="contact.html">Contact Us</a></nav>
 </header>
-<main><section class="stage" aria-label="Featured information" aria-roledescription="carousel"><article class="frame" ><img src="assets/timothy-hill.jpg" alt="" fetchpriority="high"><div class="copy"><div class="eyebrow">Dhaka &nbsp; &middot; &nbsp; Bangladesh</div><h1>Honorary Consulate of Saint Kitts and Nevis</h1><p>Helping visitors, citizens and businesses connect with the Federation from Bangladesh.</p><a class="btn" href="services.html">Consular Services</a><a class="btn btn-outline" href="contact.html">Contact</a></div><small>Timothy Hill, Saint Kitts</small></article><article class="frame" inert><img src="assets/brimstone-hill.jpg" alt="" fetchpriority="low"><div class="copy"><div class="eyebrow">Explore the Federation</div><h2>Two islands, one Federation</h2><p>Discover the history of Brimstone Hill, the streets of Basseterre and the volcanic slopes of Nevis.</p><a class="btn" href="country.html">The Federation</a><a class="btn btn-outline" href="highlights.html">Island Highlights</a></div><small>Brimstone Hill Fortress</small></article><article class="frame" inert><img src="assets/charlestown.jpg" alt="" fetchpriority="low"><div class="copy"><div class="eyebrow">Travel information</div><h2>Planning a visit from Bangladesh?</h2><p>Find official entry information and learn where to direct visa and passport questions.</p><a class="btn" href="visas.html">Visa &amp; Immigration</a><a class="btn btn-outline" href="passports.html">Passports</a></div><small>Charlestown, Nevis</small></article></section><section class="section alt" id="consul">
+<main><section class="stage" aria-label="Featured information" aria-roledescription="carousel"><article class="frame">
+  <img src="assets/clean-event-still.webp" alt="Honorary Consul Tanveer Ahmed speaking beside the Bangladesh flag" fetchpriority="high">
+  <div class="copy">
+    <h1>Honorary Consulate of Saint Kitts and Nevis</h1>
+    <div class="hero-actions">
+      <a class="btn" href="services.html">Consular Services</a>
+      <a class="btn btn-outline" href="contact.html">Contact</a>
+    </div>
+  </div>
+  <small>Honorary Consul · Tanveer Ahmed</small>
+</article>
+<article class="frame" inert>
+  <img src="assets/timothy-hill.jpg" alt="View across the southeast peninsula of Saint Kitts toward Nevis" fetchpriority="low">
+  <div class="copy">
+    <h2>Two islands, one Federation</h2>
+    <div class="hero-actions">
+      <a class="btn" href="country.html">The Federation</a>
+      <a class="btn btn-outline" href="highlights.html">Island Highlights</a>
+    </div>
+  </div>
+  <small>Timothy Hill, Saint Kitts</small>
+</article>
+<article class="frame" inert>
+  <img src="https://images.unsplash.com/photo-1773850498183-b9b44b2d9c6f?auto=format&amp;fit=crop&amp;w=1920&amp;h=1000&amp;q=85" alt="Airplane wing against a blue sky" fetchpriority="low" onerror="this.onerror=null;this.src='assets/charlestown.jpg';this.closest('article').querySelector('small').textContent='Charlestown, Nevis'">
+  <div class="copy">
+    <h2>Planning a visit from Bangladesh?</h2>
+    <div class="hero-actions">
+      <a class="btn" href="visas.html">Visa &amp; Immigration</a>
+      <a class="btn btn-outline" href="passports.html">Passports</a>
+    </div>
+  </div>
+  <small>Photo by A Friend · Unsplash</small>
+</article></section><section class="section alt" id="consul">
     <div class="split">
       <div>
         <div class="kicker">Honorary Consul</div>
