@@ -99,7 +99,6 @@ details:not([open]) summary span+span,details[open] summary span:first-child{dis
 .drop{display:none;position:absolute;top:100%;left:0;width:255px;border-top:3px solid var(--gold);box-shadow:0 12px 26px #06152526;max-height:60vh;overflow:auto}
 .group .landing[aria-expanded=true]+.drop{display:block}
 .drop a{padding:14px 20px;border-bottom:1px solid var(--border)}
-.drop a:hover,.drop a[aria-current]{background:var(--pale);color:#745412}
 #toggle{display:none}
 .stage{display:grid;position:relative;background:var(--navy);color:white}
 .frame{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:clamp(550px,70vh,790px);transition:opacity .65s;isolation:isolate}
@@ -182,11 +181,12 @@ details:not([open]) summary span+span,details[open] summary span:first-child{dis
 .links .landing[aria-expanded=true],.links .landing:hover,.links>a:hover{background:var(--navy);color:white}
 .links .drop{padding:8px;background:white;border-radius:18px}
 .links .drop a{border:0;padding:13px 16px}
-.links .drop a:hover,.links .drop a[aria-current]{background:var(--pale);color:var(--navy)}
+.links .drop a:is(:hover,:focus-visible,[aria-current]){background:#fce8ec;color:#8c1025}
+.links .drop a:focus-visible{outline-color:#bc0e21}
+.links .drop a:is(:hover,:focus-visible,[aria-current]) .site-symbol{color:inherit}
 @media(max-width:1100px){
  .links{padding:10px}
  .links .drop{background:var(--pale);box-shadow:none;border:0}
- .links .drop a:hover,.links .drop a[aria-current]{background:white}
 }
 
 /* Consular symbols and editorial photography */
