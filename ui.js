@@ -44,6 +44,18 @@ document.addEventListener('focusin',e=>{if(!e.target.closest('.nav'))close()})
 const frames=[...document.querySelectorAll('.frame')]
 if(frames.length>1){
  const stage=document.querySelector('.stage')
+ const header=document.querySelector('.nav')
+ const contactBar=document.querySelector('.top')
+ const fitStage=()=>{
+  const headerHeight=header.getBoundingClientRect().height+contactBar.getBoundingClientRect().height
+  stage.style.setProperty('--home-header-height',headerHeight+'px')
+ }
+ fitStage()
+ if('ResizeObserver' in window){
+  const headerObserver=new ResizeObserver(fitStage)
+  headerObserver.observe(header)
+  headerObserver.observe(contactBar)
+ }
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  let current=0
  let paused=motion.matches
