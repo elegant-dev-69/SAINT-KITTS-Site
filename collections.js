@@ -17,7 +17,6 @@ document.querySelectorAll('img[data-backup]').forEach(img => {
       const title = localTitles[path.slice(7, -4)]
       img.alt = title
       figure.querySelector('strong').textContent = title
-      figure.querySelector('figcaption a').remove()
       img.parentElement.href = path
       img.parentElement.setAttribute('aria-label', 'Enlarge ' + title)
     }
