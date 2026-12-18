@@ -8,7 +8,7 @@
 
 
 
-<link rel="stylesheet" href="design.css?v=compact-footer"><script defer src="ui.js?v=viewport-fit"></script>
+<link rel="stylesheet" href="design.css?v=clear-hero"><script defer src="ui.js?v=viewport-fit"></script>
 <style>
 #consul .split p {
   max-width: 29rem;
@@ -21,14 +21,12 @@
 }
 
 .stage .frame{align-items:center;justify-content:center}
-.stage .frame:after{background:linear-gradient(180deg,#05152433,#03142788 49%,#031427b5)}
 .stage .copy{text-align:center;padding:48px 5% 68px}
-.stage .copy :is(h1,h2){max-width:22ch;margin:0 auto;text-align:center;font-size:clamp(36px,min(5vw,8svh),78px);line-height:1.06;text-shadow:0 2px 16px #03142780}
+.stage .copy :is(h1,h2){max-width:22ch;margin:0 auto;text-align:center;font-size:clamp(36px,min(5vw,8svh),78px);line-height:1.06;text-shadow:0 1px 3px #031427,0 2px 8px #031427,0 0 22px #031427b3}
 .stage .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:24px}
 .stage .hero-actions .btn{margin:0}
 .stage .frame:first-child{align-items:flex-end;background:#041322}
 .stage .frame:first-child img{object-position:50% 70%}
-.stage .frame:first-child:after{background:linear-gradient(180deg,transparent 27%,#03101d26 42%,#02101dcc 77%,#02101de0)}
 .stage .frame:first-child .copy{padding:0 4% 66px}
 .stage .copy h1{font-size:clamp(34px,min(4.4vw,6.5svh),66px);max-width:24ch}
 .stage .frame:first-child .hero-actions{margin-top:16px}
@@ -38,8 +36,7 @@
  .stage .frame{align-items:flex-end;min-height:clamp(460px,65svh,600px)}
  .stage .copy{padding:24px 5% 66px}
  .stage .copy :is(h1,h2){font-size:clamp(31px,8.5vw,44px)}
- .stage .frame:first-child img{height:79%;object-position:54% 50%}
- .stage .frame:first-child:after{background:linear-gradient(transparent 24%,#04132255 40%,#041322 78%)}
+ .stage .frame:first-child img{object-position:54% 50%}
  .stage .hero-actions{gap:9px;margin-top:16px}
  .stage .hero-actions .btn{padding:10px 9px;font-size:11px}
  .stage .slide-tools{left:50%;transform:translateX(-50%)}
@@ -53,7 +50,6 @@
 
 @media(min-width:781px){
  .stage .frame:nth-child(n){justify-content:flex-start;align-items:center}
- .stage .frame:nth-child(n):after{background:linear-gradient(90deg,#020d1bd9,transparent 56%),linear-gradient(transparent 65%,#031425b0)}
  .stage .frame:nth-child(n) .copy{width:clamp(275px,20.3vw,390px);padding:36px 0 84px;margin-left:clamp(22px,2.7vw,58px);text-align:left}
  .stage .frame:nth-child(n) :is(h1,h2){font-size:clamp(34px,3.1vw,60px);line-height:1.08;text-align:left;text-wrap:balance}
  .stage .frame:nth-child(n) .hero-actions{justify-content:flex-start;margin-top:24px;gap:10px;width:max-content}
