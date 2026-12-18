@@ -35,11 +35,12 @@
 .stage .btn-outline{background:#04172999}
 .stage .btn-outline:is(:hover,:focus-visible){background:#152e46;color:#fff}
 @media(max-width:780px){
- .stage .frame{min-height:clamp(460px,65svh,600px)}
+ .stage .frame{align-items:flex-end;min-height:clamp(460px,65svh,600px)}
+ .stage .copy{padding:24px 5% 66px}
  .stage .copy :is(h1,h2){font-size:clamp(31px,8.5vw,44px)}
  .stage .frame:first-child img{height:79%;object-position:54% 50%}
  .stage .frame:first-child:after{background:linear-gradient(transparent 24%,#04132255 40%,#041322 78%)}
- .stage .hero-actions{gap:9px}
+ .stage .hero-actions{gap:9px;margin-top:16px}
  .stage .hero-actions .btn{padding:10px 9px;font-size:11px}
  .stage .slide-tools{left:50%;transform:translateX(-50%)}
 }
