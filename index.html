@@ -8,7 +8,7 @@
 
 
 
-<link rel="stylesheet" href="design.css?v=clear-hero"><script defer src="ui.js?v=viewport-fit"></script>
+<link rel="stylesheet" href="design.css?v=sticky-header"><script defer src="ui.js?v=sticky-header"></script>
 <style>
 #consul .split p {
   max-width: 29rem;
@@ -61,18 +61,20 @@
  .stage .frame:nth-child(n) .hero-actions{margin-top:12px}
 }
 @supports (height: 100dvh) {
- .stage .frame{min-height:max(0px,calc(100dvh - var(--home-header-height, 150px)))}
+ .stage .frame{min-height:max(0px,calc(100dvh - var(--site-header-height, 150px)))}
 }
 </style>
 </head>
 <body>
+<header class="site-header">
 <div class="top">Dhaka · Bangladesh</div>
-<header class="nav">
+<div class="nav">
   <a class="brand" aria-current="page" href="index.html">
     <img src="skn-logo.jpg" alt="Coat of Arms of Saint Kitts and Nevis">
     <span class="brand-text">Saint Kitts &amp; Nevis<small>Honorary Consulate · Bangladesh</small></span>
   </a>
   <button id="toggle" aria-expanded="false" aria-controls="links">Menu</button><nav aria-label="Main navigation" class="links" id="links"><a class="" aria-current="page" href="index.html">Home</a><div class="group"><a class="landing" href="consulate.html#menu-consulate" aria-controls="menu-consulate" aria-expanded="false">The Consulate</a><div class="drop" id="menu-consulate"><a class="" href="consulate.html">The Consulate</a><a class="" href="consul.html">Honorary Consul</a></div></div><div class="group"><a class="landing" href="services.html#menu-services" aria-controls="menu-services" aria-expanded="false">Consular Services</a><div class="drop" id="menu-services"><a class="" href="services.html">Consular Services</a><a class="" href="visas.html">Visa &amp; Immigration</a><a class="" href="passports.html">Passports</a><a class="" href="citizenship.html">Acquiring Citizenship</a><a class="" href="notarial.html">Notarial Services</a><a class="" href="investment.html">Citizenship by Investment</a><a class="" href="trade.html">Trade &amp; Culture</a></div></div><div class="group"><a class="landing" href="country.html#menu-country" aria-controls="menu-country" aria-expanded="false">General Information</a><div class="drop" id="menu-country"><a class="" href="country.html">The Federation</a><a class="" href="highlights.html">Island Highlights</a><a class="" href="gallery.html">Gallery</a></div></div><a class="contactBtn" href="contact.html">Contact Us</a></nav>
+</div>
 </header>
 <main><section class="stage" aria-label="Featured information" aria-roledescription="carousel"><article class="frame">
   <img src="assets/clean-event-still.webp" alt="Honorary Consul Tanveer Ahmed speaking beside the Bangladesh flag" fetchpriority="high">
