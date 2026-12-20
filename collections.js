@@ -75,10 +75,13 @@ const eventRail = document.querySelector('#event-rail')
 if (eventRail) {
   const controls = document.querySelector('.event-carousel-actions')
   const slides = [...eventRail.querySelectorAll('.enlarge')]
-  const [previous, next] = controls.querySelectorAll('button')
+  const [playback, previous, next] = controls.querySelectorAll('button')
   const status = controls.querySelector('span')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const hover = matchMedia('(hover: hover)')
   let active = -1
+  let paused = motion.matches
+  let railVisible = false
 
   function updateControls() {
     const step = slides[1].offsetLeft - slides[0].offsetLeft
@@ -90,19 +93,66 @@ if (eventRail) {
     next.setAttribute('aria-disabled', String(active === slides.length - 1))
   }
 
-  function move(direction) {
-    const slide = slides[active + direction]
-    if (!slide) return
+  function setPaused(value) {
+    paused = value
+    playback.dataset.paused = String(paused)
+    playback.setAttribute('aria-label', paused ? 'Play featured photos' : 'Pause featured photos')
+    status.setAttribute('aria-live', paused ? 'polite' : 'off')
+  }
+
+  function showSlide(index) {
+    const slide = slides[index]
+    const fromEnd = index === 0 && active === slides.length - 1
     eventRail.scrollTo({
       left: slide.offsetLeft - slides[0].offsetLeft,
-      behavior: motion.matches ? 'instant' : 'smooth'
+      behavior: motion.matches || fromEnd ? 'instant' : 'smooth'
     })
   }
 
+  function move(direction) {
+    const index = active + direction
+    if (!slides[index]) return
+    setPaused(true)
+    showSlide(index)
+  }
+
+  playback.onclick = () => setPaused(!paused)
   previous.onclick = () => move(-1)
   next.onclick = () => move(1)
   eventRail.addEventListener('scroll', updateControls, { passive: true })
+  eventRail.addEventListener('focusin', () => setPaused(true))
+  eventRail.addEventListener('pointerdown', () => setPaused(true))
+  controls.addEventListener('focusin', event => {
+    if (event.target !== playback) setPaused(true)
+  })
+  motion.addEventListener('change', event => {
+    if (event.matches) setPaused(true)
+  })
   window.addEventListener('resize', updateControls)
+
+  new IntersectionObserver(([entry]) => {
+    railVisible = entry.intersectionRatio >= 0.3
+  }, { threshold: 0.3 }).observe(eventRail)
+  window.setInterval(() => {
+    if (paused || !railVisible || document.hidden || viewer?.open || (hover.matches && eventRail.matches(':hover'))) return
+    showSlide((active + 1) % slides.length)
+  }, 6000)
+
+  setPaused(paused)
   updateControls()
   controls.hidden = false
+}
+
+const showMore = document.querySelector('.event-more')
+if (showMore) {
+  const extraPhotos = [...document.querySelectorAll('#event-grid .enlarge')].slice(6)
+  if (extraPhotos.length) {
+    extraPhotos.forEach(photo => { photo.hidden = true })
+    showMore.hidden = false
+    showMore.onclick = () => {
+      extraPhotos.forEach(photo => { photo.hidden = false })
+      showMore.hidden = true
+      extraPhotos[0].focus()
+    }
+  }
 }

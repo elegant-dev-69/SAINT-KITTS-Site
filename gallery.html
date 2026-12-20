@@ -9,7 +9,7 @@
 
 
 <link rel="stylesheet" href="design.css?v=sticky-header">
-<link rel="stylesheet" href="collections.css?v=event-gallery-label"><script defer src="collections.js?v=independence-event"></script><script defer src="ui.js?v=event-gallery-label"></script>
+<link rel="stylesheet" href="collections.css?v=event-carousel"><script defer src="collections.js?v=event-carousel"></script><script defer src="ui.js?v=event-gallery-label"></script>
 </head>
 <body>
 <header class="site-header">
@@ -36,6 +36,7 @@
     <div class="event-photos-heading">
       <h2 id="event-featured">Featured photos</h2>
       <div class="event-carousel-actions" hidden>
+        <button class="event-playback" type="button" aria-label="Pause featured photos" aria-controls="event-rail"></button>
         <button type="button" aria-label="Previous featured photo" aria-controls="event-rail"></button>
         <span role="status" aria-atomic="true"></span>
         <button type="button" aria-label="Next featured photo" aria-controls="event-rail"></button>
@@ -59,9 +60,24 @@
       </a>
     </div>
     <h2 class="event-grid-title">More from the celebration</h2>
-    <div class="event-grid">
+    <div class="event-grid" id="event-grid">
       <a class="enlarge" href="assets/independence-43/smp04666.webp">
         <img src="assets/independence-43/smp04666-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="A display of Saint Kitts and Nevis history and crafts">
+      </a>
+      <a class="enlarge" href="assets/independence-43/smp04773.webp">
+        <img src="assets/independence-43/smp04773-thumb.webp" width="520" height="295" loading="lazy" decoding="async" alt="Two guests pose beneath the Saint Kitts and Nevis flag">
+      </a>
+      <a class="enlarge" href="assets/independence-43/smp04793.webp">
+        <img src="assets/independence-43/smp04793-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Three guests pose with a red and white bouquet">
+      </a>
+      <a class="enlarge" href="assets/independence-43/smp04929.webp">
+        <img src="assets/independence-43/smp04929-thumb.webp" width="520" height="419" loading="lazy" decoding="async" alt="Two guests greet each other with a handshake">
+      </a>
+      <a class="enlarge" href="assets/independence-43/smp05037.webp">
+        <img src="assets/independence-43/smp05037-thumb.webp" width="416" height="520" loading="lazy" decoding="async" alt="A speaker in white addresses guests from the lectern">
+      </a>
+      <a class="enlarge" href="assets/independence-43/smp05294.webp">
+        <img src="assets/independence-43/smp05294-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Five guests pose on the anniversary stage">
       </a>
       <a class="enlarge" href="assets/independence-43/smp04668.webp">
         <img src="assets/independence-43/smp04668-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Anniversary displays at the entrance to the reception">
@@ -90,14 +106,8 @@
       <a class="enlarge" href="assets/independence-43/smp04769.webp">
         <img src="assets/independence-43/smp04769-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Three guests pose together at the reception">
       </a>
-      <a class="enlarge" href="assets/independence-43/smp04773.webp">
-        <img src="assets/independence-43/smp04773-thumb.webp" width="520" height="295" loading="lazy" decoding="async" alt="Two guests pose beneath the Saint Kitts and Nevis flag">
-      </a>
       <a class="enlarge" href="assets/independence-43/smp04774.webp">
         <img src="assets/independence-43/smp04774-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Guests shake hands at the entrance">
-      </a>
-      <a class="enlarge" href="assets/independence-43/smp04793.webp">
-        <img src="assets/independence-43/smp04793-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Three guests pose with a red and white bouquet">
       </a>
       <a class="enlarge" href="assets/independence-43/smp04808.webp">
         <img src="assets/independence-43/smp04808-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Four guests pose together in the reception hall">
@@ -126,9 +136,6 @@
       <a class="enlarge" href="assets/independence-43/smp04890.webp">
         <img src="assets/independence-43/smp04890-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Four guests line up for a group portrait">
       </a>
-      <a class="enlarge" href="assets/independence-43/smp04929.webp">
-        <img src="assets/independence-43/smp04929-thumb.webp" width="520" height="419" loading="lazy" decoding="async" alt="Two guests greet each other with a handshake">
-      </a>
       <a class="enlarge" href="assets/independence-43/smp05005.webp">
         <img src="assets/independence-43/smp05005-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Guests stand together near the anniversary display">
       </a>
@@ -140,9 +147,6 @@
       </a>
       <a class="enlarge" href="assets/independence-43/smp05025.webp">
         <img src="assets/independence-43/smp05025-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Guests gathered near a table draped with a Saint Kitts and Nevis flag">
-      </a>
-      <a class="enlarge" href="assets/independence-43/smp05037.webp">
-        <img src="assets/independence-43/smp05037-thumb.webp" width="416" height="520" loading="lazy" decoding="async" alt="A speaker in white addresses guests from the lectern">
       </a>
       <a class="enlarge" href="assets/independence-43/smp05074.webp">
         <img src="assets/independence-43/smp05074-thumb.webp" width="520" height="207" loading="lazy" decoding="async" alt="Guests stand together near the Saint Kitts and Nevis display">
@@ -159,13 +163,11 @@
       <a class="enlarge" href="assets/independence-43/smp05254.webp">
         <img src="assets/independence-43/smp05254-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Two guests speak together in the reception hall">
       </a>
-      <a class="enlarge" href="assets/independence-43/smp05294.webp">
-        <img src="assets/independence-43/smp05294-thumb.webp" width="520" height="347" loading="lazy" decoding="async" alt="Five guests pose on the anniversary stage">
-      </a>
       <a class="enlarge" href="assets/independence-43/smp05324.webp">
         <img src="assets/independence-43/smp05324-thumb.webp" width="520" height="297" loading="lazy" decoding="async" alt="Four guests pose together on the anniversary stage">
       </a>
     </div>
+    <button type="button" class="btn event-more" aria-controls="event-grid" hidden>See more photos</button>
   </div>
 </section>
 <section class="section" id="gallery">
