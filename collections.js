@@ -28,7 +28,7 @@ document.querySelectorAll('img[data-backup]').forEach(img => {
 
 const viewer = document.querySelector('#viewer')
 if (viewer && viewer.showModal) {
-  const tiles = [...document.querySelectorAll('.enlarge')]
+  let tiles = []
   const photo = viewer.querySelector('img')
   const [dismiss, prev, next] = viewer.querySelectorAll('button')
   let position = 0
@@ -46,17 +46,22 @@ if (viewer && viewer.showModal) {
       caption()
     }
     function caption() {
-      viewer.querySelector('span').textContent = (position+1) + ' / ' + tiles.length + '  -  ' + tile.nextElementSibling.querySelector('strong').textContent
+      const title = tile.nextElementSibling?.querySelector('strong')?.textContent || thumbnail.alt
+      viewer.querySelector('span').textContent = (position + 1) + ' / ' + tiles.length + ' – ' + title
     }
     caption()
     photo.src = tile.href
   }
-  tiles.forEach((tile,index) => tile.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return
-    event.preventDefault()
-    display(index)
-    viewer.showModal()
-  }))
+  document.querySelectorAll('[data-photo-collection]').forEach(collection => {
+    const collectionTiles = [...collection.querySelectorAll('.enlarge')]
+    collectionTiles.forEach((tile, index) => tile.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      tiles = collectionTiles
+      display(index)
+      viewer.showModal()
+    }))
+  })
   dismiss.onclick = () => viewer.close()
   prev.onclick = () => display(position-1)
   next.onclick = () => display(position+1)
@@ -64,4 +69,40 @@ if (viewer && viewer.showModal) {
     if (event.key === 'ArrowLeft') prev.click()
     if (event.key === 'ArrowRight') next.click()
   }
+}
+
+const eventRail = document.querySelector('#event-rail')
+if (eventRail) {
+  const controls = document.querySelector('.event-carousel-actions')
+  const slides = [...eventRail.querySelectorAll('.enlarge')]
+  const [previous, next] = controls.querySelectorAll('button')
+  const status = controls.querySelector('span')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let active = -1
+
+  function updateControls() {
+    const step = slides[1].offsetLeft - slides[0].offsetLeft
+    const index = Math.min(slides.length - 1, Math.round(eventRail.scrollLeft / step))
+    if (index === active) return
+    active = index
+    status.textContent = (active + 1) + ' / ' + slides.length
+    previous.setAttribute('aria-disabled', String(active === 0))
+    next.setAttribute('aria-disabled', String(active === slides.length - 1))
+  }
+
+  function move(direction) {
+    const slide = slides[active + direction]
+    if (!slide) return
+    eventRail.scrollTo({
+      left: slide.offsetLeft - slides[0].offsetLeft,
+      behavior: motion.matches ? 'instant' : 'smooth'
+    })
+  }
+
+  previous.onclick = () => move(-1)
+  next.onclick = () => move(1)
+  eventRail.addEventListener('scroll', updateControls, { passive: true })
+  window.addEventListener('resize', updateControls)
+  updateControls()
+  controls.hidden = false
 }
