@@ -115,7 +115,7 @@ function illustratePages(){
  document.querySelectorAll('.drop a').forEach(a=>icon(a,keyOf(a)))
  document.querySelectorAll('.service-grid article').forEach(card=>icon(card,keyOf(card.querySelector('a'))))
  document.querySelectorAll('.service-card').forEach(card=>icon(card.querySelector('img'),keyOf(card),'afterend'))
- document.querySelectorAll('section[id] .kicker').forEach(label=>icon(label,label.closest('section').id))
+ document.querySelectorAll('section[id] .kicker').forEach(label=>icon(label,label.dataset.symbol || label.closest('section').id))
  const contacts={Office:'consulate',Email:'contact',Website:'country',Map:'map'}
  document.querySelectorAll('.contact-info strong').forEach(label=>icon(label,contacts[label.textContent.trim()]))
  function photo(target,source,alt,backup){
