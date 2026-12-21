@@ -226,6 +226,7 @@ if (galleryPreview && 'IntersectionObserver' in window) {
   let visitorPausedVideo = false
   let automaticVideoPause = false
   let advanceTimer
+  let slideAnimations = []
 
   function syncPreview() {
     clearTimeout(advanceTimer)
@@ -245,19 +246,32 @@ if (galleryPreview && 'IntersectionObserver' in window) {
     }
   }
 
-  function selectPreview(index) {
-    active = index
-    track.dataset.slide = String(index)
-    slides.forEach((slide, position) => {
-      const selected = position === index
-      slide.inert = !selected
-      slide.setAttribute('aria-hidden', String(!selected))
-    })
-    syncPreview()
-  }
-
   function movePreview(direction) {
-    selectPreview((active + direction + slides.length) % slides.length)
+    const outgoing = slides[active]
+    active = (active + direction + slides.length) % slides.length
+    const incoming = slides[active]
+    slideAnimations.forEach(animation => animation.cancel())
+    slideAnimations = []
+    outgoing.inert = true
+    outgoing.setAttribute('aria-hidden', 'true')
+    incoming.inert = false
+    incoming.setAttribute('aria-hidden', 'false')
+
+    if (!motion.matches && incoming.animate) {
+      const distance = direction * 100
+      const timing = { duration: 450, easing: 'ease-in-out' }
+      slideAnimations = [
+        outgoing.animate([
+          { transform: 'translateX(0)', visibility: 'visible' },
+          { transform: 'translateX(' + distance + '%)', visibility: 'visible' }
+        ], timing),
+        incoming.animate([
+          { transform: 'translateX(' + -distance + '%)' },
+          { transform: 'translateX(0)' }
+        ], timing)
+      ]
+    }
+    syncPreview()
   }
 
   previous.onclick = () => movePreview(-1)
