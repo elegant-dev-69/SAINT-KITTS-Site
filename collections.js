@@ -122,6 +122,7 @@ if (eventRail) {
   eventRail.addEventListener('scroll', updateControls, { passive: true })
   eventRail.addEventListener('focusin', () => setPaused(true))
   eventRail.addEventListener('pointerdown', () => setPaused(true))
+  document.querySelector('.event-video video')?.addEventListener('play', () => setPaused(true))
   controls.addEventListener('focusin', event => {
     if (event.target !== playback) setPaused(true)
   })
