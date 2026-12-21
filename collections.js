@@ -71,6 +71,38 @@ if (viewer && viewer.showModal) {
   }
 }
 
+const eventVideo = document.querySelector('.event-video video')
+if (eventVideo && 'IntersectionObserver' in window) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let videoVisible = false
+  let pausedByVisibility = false
+  let pausedByVisitor = false
+
+  function syncVideoPlayback() {
+    if (!videoVisible || document.hidden || motion.matches) {
+      if (!eventVideo.paused) {
+        pausedByVisibility = true
+        eventVideo.pause()
+      }
+    } else if (!pausedByVisitor && eventVideo.paused) {
+      eventVideo.play().catch(() => {})
+    }
+  }
+
+  eventVideo.addEventListener('pause', () => {
+    if (!pausedByVisibility) pausedByVisitor = true
+    pausedByVisibility = false
+  })
+  eventVideo.addEventListener('play', () => { pausedByVisitor = false })
+  document.addEventListener('visibilitychange', syncVideoPlayback)
+  motion.addEventListener('change', syncVideoPlayback)
+
+  new IntersectionObserver(([entry]) => {
+    videoVisible = entry.intersectionRatio >= 0.5
+    syncVideoPlayback()
+  }, { threshold: 0.5 }).observe(eventVideo)
+}
+
 const eventRail = document.querySelector('#event-rail')
 if (eventRail) {
   const controls = document.querySelector('.event-carousel-actions')
@@ -122,7 +154,6 @@ if (eventRail) {
   eventRail.addEventListener('scroll', updateControls, { passive: true })
   eventRail.addEventListener('focusin', () => setPaused(true))
   eventRail.addEventListener('pointerdown', () => setPaused(true))
-  document.querySelector('.event-video video')?.addEventListener('play', () => setPaused(true))
   controls.addEventListener('focusin', event => {
     if (event.target !== playback) setPaused(true)
   })
@@ -135,7 +166,7 @@ if (eventRail) {
     railVisible = entry.intersectionRatio >= 0.3
   }, { threshold: 0.3 }).observe(eventRail)
   window.setInterval(() => {
-    if (paused || !railVisible || document.hidden || viewer?.open || (hover.matches && eventRail.matches(':hover'))) return
+    if (paused || !railVisible || document.hidden || viewer?.open || (eventVideo && !eventVideo.paused) || (hover.matches && eventRail.matches(':hover'))) return
     showSlide((active + 1) % slides.length)
   }, 6000)
 

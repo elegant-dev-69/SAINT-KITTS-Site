@@ -93,7 +93,9 @@ body:has(#viewer[open]){overflow:hidden}
 .event-gallery .enlarge img{display:block;object-position:50% 38%}
 .event-gallery :is(a,button,video,.event-rail):focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 .event-rail .enlarge:focus-visible{outline-offset:-4px}
-.event-photos .event-grid-title,.event-photos .event-video-title{margin:clamp(32px,5vw,60px) 0 16px}
+.event-photos .event-grid-title{margin:clamp(32px,5vw,60px) 0 16px}
+.event-photos .event-video-title{margin-bottom:14px}
+.event-video + .event-photos-heading{margin-top:clamp(32px,5vw,60px)}
 .event-video{max-width:980px}
 .event-video video{display:block;width:100%;height:auto;aspect-ratio:1920 / 908;border-radius:12px;background:var(--navy-deep)}
 .event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
