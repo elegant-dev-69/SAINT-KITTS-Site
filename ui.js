@@ -211,3 +211,83 @@ function measureSiteHeader() {
 }
 measureSiteHeader()
 if ('ResizeObserver' in window) new ResizeObserver(measureSiteHeader).observe(siteHeader)
+
+const galleryPreview = document.querySelector('.gallery-preview-carousel')
+if (galleryPreview && 'IntersectionObserver' in window) {
+  const previewWindow = galleryPreview.querySelector('.gallery-preview-window')
+  const track = galleryPreview.querySelector('.gallery-preview-track')
+  const slides = [...track.querySelectorAll('.gallery-preview-slide')]
+  const video = track.querySelector('video')
+  const controls = galleryPreview.querySelector('.gallery-preview-controls')
+  const [rotation, ...choices] = controls.querySelectorAll('button')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let active = 0
+  let inView = false
+  let rotationPaused = motion.matches
+  let visitorPausedVideo = false
+  let automaticVideoPause = false
+  let advanceTimer
+
+  function syncPreview() {
+    clearTimeout(advanceTimer)
+    const visible = inView && !document.hidden
+    if (visible && !rotationPaused) {
+      advanceTimer = setTimeout(() => selectPreview((active + 1) % slides.length), 5000)
+    }
+
+    if (!visible || active !== 1) {
+      if (!video.paused) {
+        automaticVideoPause = true
+        video.pause()
+      }
+    } else if (!motion.matches && !visitorPausedVideo && video.paused) {
+      video.play().catch(() => {})
+    }
+  }
+
+  function selectPreview(index) {
+    active = index
+    track.dataset.slide = String(index)
+    slides.forEach((slide, position) => {
+      const selected = position === index
+      slide.inert = !selected
+      slide.setAttribute('aria-hidden', String(!selected))
+      choices[position].setAttribute('aria-pressed', String(selected))
+    })
+    syncPreview()
+  }
+
+  function setRotationPaused(value) {
+    rotationPaused = value
+    rotation.dataset.paused = String(value)
+    rotation.setAttribute('aria-label', value ? 'Play gallery preview' : 'Pause gallery preview')
+    syncPreview()
+  }
+
+  rotation.onclick = () => setRotationPaused(!rotationPaused)
+  choices.forEach((button, index) => {
+    button.onclick = () => {
+      setRotationPaused(true)
+      selectPreview(index)
+    }
+  })
+  previewWindow.addEventListener('focusin', () => setRotationPaused(true))
+  video.addEventListener('pointerdown', () => setRotationPaused(true))
+  video.addEventListener('play', () => { visitorPausedVideo = false })
+  video.addEventListener('pause', () => {
+    if (!automaticVideoPause) visitorPausedVideo = true
+    automaticVideoPause = false
+  })
+  document.addEventListener('visibilitychange', syncPreview)
+  motion.addEventListener('change', event => {
+    if (event.matches) setRotationPaused(true)
+    else syncPreview()
+  })
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= 0.5
+    syncPreview()
+  }, { threshold: 0.5 }).observe(previewWindow)
+
+  setRotationPaused(rotationPaused)
+  controls.hidden = false
+}
